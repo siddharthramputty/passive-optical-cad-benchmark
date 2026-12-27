@@ -13,6 +13,12 @@ Revision v1 of the [protocol](PROTOCOL.md) defines the domain, test inputs and a
 
 ## Review assignments
 
+The initial Rust domain and analytic volume checks are implemented in
+`src/lib.rs`. The seven accepted and four rejected protocol cases pass
+`cargo test --locked`, including a separate extreme-coordinate check.
+`cargo clippy --locked --all-targets -- -D warnings` passes. O1 and O2 remain
+open for Rattle coverage and independent review.
+
 | Workstream | Owner | Reviewer |
 | --- | --- | --- |
 | Benchmark protocol and Rust implementation | Codex, initial implementation | Open |
