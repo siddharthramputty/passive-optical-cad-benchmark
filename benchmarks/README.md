@@ -36,7 +36,7 @@ creation, STEP export and re-import, and the subsequent geometry inspection.
 The Rust timings cover validation and in-memory OBJ serialization, so the
 two timing series support separate workflow baselines. The paired edit in
 both runs is a new build of the altered parameters. A persistent-document
-edit comparison and independent OBJ import remain open.
+edit comparison remains open.
 
 Representative artifacts: [editable centered model](../examples/freecad-centered.FCStd)
 and [centered STEP export](../examples/freecad-centered.step).
@@ -50,4 +50,22 @@ $env:PYTHONPATH = "$fcRoot/lib;$fcRoot/bin"
 $env:APERTURE_CASES = (Resolve-Path benchmarks/v1.csv).Path
 $env:APERTURE_BASELINE_OUTPUT = Join-Path $PWD 'target/freecad-results'
 & "$fcRoot/bin/python.exe" benchmarks/freecad_baseline.py
+```
+
+## Rust OBJ interchange
+
+The [third-party import record](freecad-obj-v1.json) covers all seven valid
+Rust exports. FreeCAD 26.3 imported each OBJ as a closed 32-facet manifold.
+A solid reconstructed from that mesh passed the same shape validity,
+single solid and shell, bounds, interior slice and volume tolerances as the
+FreeCAD STEP baseline. The mesh-to-shape sewing tolerance was 0.00001 mm.
+FreeCAD's mesh manifold check concerns topology. An additional check for
+geometrically intersecting exported triangles remains open.
+
+After setting up the FreeCAD environment as above:
+
+```powershell
+cargo run --locked --release --bin bench-rust -- target/obj-v1 > target/obj-check-timings.csv
+$env:APERTURE_OBJ_INPUT = (Resolve-Path target/obj-v1).Path
+& "$fcRoot/bin/python.exe" benchmarks/freecad_obj_check.py
 ```

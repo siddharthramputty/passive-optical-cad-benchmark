@@ -11,7 +11,6 @@ from time import perf_counter_ns
 
 INPUT = Path(os.environ["APERTURE_CASES"])
 OUTPUT = Path(os.environ["APERTURE_BASELINE_OUTPUT"])
-OUTPUT.mkdir(parents=True, exist_ok=True)
 AXES = ("X", "Y", "Z")
 
 
@@ -71,6 +70,7 @@ def measure(rectangle):
 
 
 def main():
+    OUTPUT.mkdir(parents=True, exist_ok=True)
     records = []
     with INPUT.open(newline="", encoding="utf-8") as file:
         for row in csv.DictReader(file):
@@ -113,4 +113,5 @@ def main():
     (OUTPUT / "freecad-v1.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -36,8 +36,11 @@ strictly interior. The patch interiors are disjoint, and a diagonal splits
 each convex trapezoid into two triangles. The inner and outer vertical walls
 lie above distinct planar perimeter edges and meet the rings only at their
 boundary edges. This is a construction argument. A separate check of exported
-triangle intersections and independent review remain open. O4 remains open for third-party import, and O5
-remains open for a paired edit run through the timing and replay workflow.
+triangle intersections and independent review remain open. For O4,
+[FreeCAD independently imported and measured](benchmarks/freecad-obj-v1.json)
+all seven OBJ exports within the protocol tolerances. For O5 the paired
+input passed full regeneration; a persistent-document edit timing remains
+open. Independent review of the results is pending.
 
 | Workstream | Owner | Reviewer |
 | --- | --- | --- |

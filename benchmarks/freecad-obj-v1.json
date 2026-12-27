@@ -1,0 +1,253 @@
+{
+  "freecad_version": [
+    "26",
+    "3",
+    "0",
+    "20261203 (Git shallow)",
+    "Unknown",
+    "2026/12/03 15:07:02",
+    "(HEAD detached at bdfd04f95)",
+    "bdfd04f951df2520c80ef7229a83e37b1d89d4a2"
+  ],
+  "occt_version": "8.0.2",
+  "cases": [
+    {
+      "case": "centered",
+      "pass": true,
+      "mesh_closed_manifold": true,
+      "mesh_facets": 32,
+      "solid": {
+        "valid": true,
+        "solids": 1,
+        "shells": 1,
+        "volume_mm3": 7200.0,
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          60.0,
+          45.0,
+          3.0
+        ],
+        "slice_boxes_mm": [
+          [
+            -7.105427357601002e-15,
+            0.0,
+            60.00000000000001,
+            45.0
+          ],
+          [
+            20.0,
+            14.999999999999998,
+            40.00000000000001,
+            30.000000000000004
+          ]
+        ]
+      }
+    },
+    {
+      "case": "offset",
+      "pass": true,
+      "mesh_closed_manifold": true,
+      "mesh_facets": 32,
+      "solid": {
+        "valid": true,
+        "solids": 1,
+        "shells": 1,
+        "volume_mm3": 4930.200038790704,
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          57.0,
+          43.0,
+          2.700000047683716
+        ],
+        "slice_boxes_mm": [
+          [
+            0.0,
+            0.0,
+            57.0,
+            43.00000000000001
+          ],
+          [
+            2.5,
+            3.700000047683716,
+            27.500000000000004,
+            28.700000762939453
+          ]
+        ]
+      }
+    },
+    {
+      "case": "minimum-wall",
+      "pass": true,
+      "mesh_closed_manifold": true,
+      "mesh_facets": 32,
+      "solid": {
+        "valid": true,
+        "solids": 1,
+        "shells": 1,
+        "volume_mm3": 144.0000000000001,
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          20.0,
+          18.0,
+          2.0
+        ],
+        "slice_boxes_mm": [
+          [
+            0.0,
+            0.0,
+            20.0,
+            18.000000000000004
+          ],
+          [
+            1.0,
+            1.0,
+            19.0,
+            17.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": "minimum-opening",
+      "pass": true,
+      "mesh_closed_manifold": true,
+      "mesh_facets": 32,
+      "solid": {
+        "valid": true,
+        "solids": 1,
+        "shells": 1,
+        "volume_mm3": 718.0000000000002,
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          20.0,
+          18.0,
+          2.0
+        ],
+        "slice_boxes_mm": [
+          [
+            0.0,
+            0.0,
+            20.0,
+            18.000000000000004
+          ],
+          [
+            8.0,
+            4.999999999999999,
+            9.0,
+            6.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": "fractional-mm",
+      "pass": true,
+      "mesh_closed_manifold": true,
+      "mesh_facets": 32,
+      "solid": {
+        "valid": true,
+        "solids": 1,
+        "shells": 1,
+        "volume_mm3": 5365.682200543542,
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          61.111000061035156,
+          43.33300018310547,
+          3.3329999446868896
+        ],
+        "slice_boxes_mm": [
+          [
+            0.0,
+            0.0,
+            61.11100006103516,
+            43.33300018310547
+          ],
+          [
+            1.1109999418258667,
+            2.221999883651733,
+            33.33300018310547,
+            34.44400024414063
+          ]
+        ]
+      }
+    },
+    {
+      "case": "maximum-size",
+      "pass": true,
+      "mesh_closed_manifold": true,
+      "mesh_facets": 32,
+      "solid": {
+        "valid": true,
+        "solids": 1,
+        "shells": 1,
+        "volume_mm3": 39599.99999999994,
+        "bounds_mm": [
+          0.0,
+          0.0,
+          0.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "slice_boxes_mm": [
+          [
+            -1.4210854715202004e-14,
+            -1.4210854715202004e-14,
+            100.00000000000001,
+            100.00000000000001
+          ],
+          [
+            0.9999999999999858,
+            0.9999999999999858,
+            99.00000000000001,
+            99.00000000000001
+          ]
+        ]
+      }
+    },
+    {
+      "case": "changed-centered",
+      "pass": true,
+      "mesh_closed_manifold": true,
+      "mesh_facets": 32,
+      "solid": {
+        "valid": true,
+        "solids": 1,
+        "shells": 1,
+        "volume_mm3": 7155.0,
+        "bounds_mm": [
+          0.0,
+          -3.552713678800501e-15,
+          0.0,
+          60.0,
+          45.0,
+          3.0
+        ],
+        "slice_boxes_mm": [
+          [
+            -7.105427357601002e-15,
+            0.0,
+            60.00000000000001,
+            45.0
+          ],
+          [
+            19.0,
+            14.999999999999998,
+            40.00000000000001,
+            30.000000000000004
+          ]
+        ]
+      }
+    }
+  ]
+}
