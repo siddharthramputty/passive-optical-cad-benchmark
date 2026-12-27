@@ -15,6 +15,13 @@ The [inspection drawing](centered-inspection.pdf) labels all five measured
 dimensions. Its [editable SVG](centered-inspection.svg) and the
 [draft quote request](QUOTE_REQUEST.md) are part of the build handoff.
 
+For an STL-only service, use [centered-optical-coupon.stl](centered-optical-coupon.stl)
+with millimetres selected explicitly. It was converted from the centered
+Rust OBJ with FreeCAD 26.3. On re-import it had 32 facets, formed a closed
+manifold, and matched the reference dimensions, aperture section and volume.
+The STL SHA-256 is
+`e58456bc8327c8aba57e620517010083e76f04c49d17d884436af0bd58eae0fd`.
+
 Record specimen ID, build date, source revision and geometry hash,
 material, process, equipment, orientation, settings that affect dimensions,
 and post-processing. Attach a photograph or equivalent evidence that identifies

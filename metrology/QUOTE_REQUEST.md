@@ -6,6 +6,7 @@ proposed material, process, achievable tolerance, inspection scope, price,
 and lead time.
 
 Geometry source: [centered OBJ](https://github.com/siddharthramputty/passive-optical-cad-benchmark/blob/v0.1.0-rc.2/examples/centered.obj).
+For an STL-only upload, use the [checked supplier STL](centered-optical-coupon.stl).
 Import in millimetres at original scale. The outer plate is 60 × 45 × 3 mm,
 and the centered opening is 20 × 15 mm. Record any repair or preparation
 that changes the supplied geometry.
