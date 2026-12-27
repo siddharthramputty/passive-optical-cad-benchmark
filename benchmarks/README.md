@@ -38,6 +38,28 @@ wrapper uses PowerShell for orchestration and the operating system's hash
 utility. The geometry and benchmark code remain in Rust. Run the
 [AnTT checks](../contracts/README.md) and external FreeCAD checks separately.
 
+### Linux Rust replay
+
+A maintainer replay of [rc.3](https://github.com/siddharthramputty/passive-optical-cad-benchmark/releases/tag/v0.1.0-rc.3)
+in x86-64 WSL used Rust 1.99.0-nightly (`d453bdd8f`). All seven tests
+and Clippy passed. The Rust runner rejected all four invalid cases and
+all seven regenerated OBJ files matched the Windows SHA-256 manifest.
+This run covered the Rust component on the same physical host.
+From a clean rc.3 checkout on Linux:
+
+```sh
+set -eu
+cargo test --locked --offline
+cargo clippy --locked --offline --all-targets -- -D warnings
+cargo run --locked --offline --release --bin bench-rust -- target/obj > target/samples.csv
+tail -n +2 benchmarks/obj-v1-sha256.csv | tr -d '\r' | while IFS=, read -r name hash; do
+  printf '%s  target/obj/%s.obj\n' "$hash" "$name"
+done > target/expected-sha256.txt
+sha256sum -c target/expected-sha256.txt
+test "$(find target/obj -maxdepth 1 -name '*.obj' -type f | wc -l)" -eq 7
+test "$(awk -F, '$2 == "reject" {count++} END {print count}' target/samples.csv)" -eq 4
+```
+
 The [v1 inputs](v1.csv) transcribe the frozen protocol at revision
 `a66e5aa`. The [Rust samples](rust-v1.csv) are an initial maintainer run on
 Windows 10.0.26200.0, Intel Core Ultra 9 275HX, Rust 1.99.0
