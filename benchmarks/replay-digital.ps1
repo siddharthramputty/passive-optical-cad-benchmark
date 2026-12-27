@@ -40,7 +40,7 @@ antt check --no-cache src/Aperture.antt
 # end
 '@
 $anttLog = Join-Path $out 'antt.txt'
-$anttScript | wsl -d $WslDistribution -- bash -s -- $wslRepo $RattleRoot *> $anttLog
+$anttScript.Replace([string][char]13, '') | wsl -d $WslDistribution -- bash -s -- $wslRepo $RattleRoot *> $anttLog
 if ($LASTEXITCODE -or !(Select-String -LiteralPath $anttLog -Quiet -SimpleMatch '7 declaration(s) admitted, 0 rejected, 0 with holes')) {
     throw "AnTT replay failed. See $anttLog."
 }
