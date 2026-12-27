@@ -80,6 +80,11 @@ fn valid_protocol_cases_match_exact_reference_volumes() {
     ] {
         let plate = Plate::try_from(parameters(input)).unwrap();
         assert_eq!(plate.volume_um3(), volume, "{name}");
+        let [width, height, thickness, left, right, bottom, top] = input;
+        // Split the ring into two full-height side strips and two short strips.
+        let side_area = (left + (width - right)) * height;
+        let middle_area = (right - left) * (bottom + (height - top));
+        assert_eq!((side_area + middle_area) * thickness, volume, "{name}");
         verify_obj(plate, volume);
     }
 }

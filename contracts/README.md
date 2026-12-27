@@ -55,6 +55,8 @@ and the final i64 bound using only Lean's bundled library. Run
 Lean reports `propext` and `Quot.sound` for the positivity theorem.
 The symbolic and concrete bound theorems report no axioms. The source
 of the mathematical model is the [frozen benchmark protocol](../PROTOCOL.md).
+The [source notes](SOURCE_NOTES.md) identify the cross-section and calculus
+references used to review the volume derivation.
 
 ### Leanstral check
 
