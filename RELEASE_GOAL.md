@@ -5,7 +5,7 @@ reproduce and extend. Ship a reviewed release of the Rust aperture plate
 generator, Rattle/AnTT mathematical contracts, and comparison against
 FreeCAD. Use the frozen
 [v1 protocol](PROTOCOL.md) and
-[`v0.1.0-rc.2`](https://github.com/siddharthramputty/passive-optical-cad-benchmark/releases/tag/v0.1.0-rc.2)
+[`v0.1.0-rc.3`](https://github.com/siddharthramputty/passive-optical-cad-benchmark/releases/tag/v0.1.0-rc.3)
 as the review baseline.
 
 ## Scope and evidence
@@ -74,11 +74,11 @@ register. Update this document when the candidate, acceptance evidence,
 ownership, or protocol changes. Record the revision and reason when an
 acceptance criterion changes, keeping the original protocol available.
 
-At the latest check, rc.2 remains a prerelease. Issues #2 and #3 are
-assigned to the GitHub coordinator and have no submissions. The
-[Lean 4 cross-check](contracts/Aperture.lean) and the Magnitude advisory
-findings are available on main as supplemental evidence. They do not
-close either issue.
+The candidate remains a prerelease. Issues #2 and #3 track physical and
+independent evidence, respectively. The candidate packages the
+[digital replay](benchmarks/README.md#full-digital-replay),
+[Lean 4 cross-check](contracts/Aperture.lean), and
+[measurement handoff](metrology/README.md).
 
 Release only when both issues contain checkable evidence and every material
 claim in the [obligation register](OBLIGATIONS.md) has a recorded disposition.
