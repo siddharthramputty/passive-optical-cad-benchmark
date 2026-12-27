@@ -44,6 +44,22 @@ For each of the five dimensions, accept only when
 Leave the result unresolved if observations or an uncertainty component
 needed to apply the decision rule are missing.
 
+## Check a completed worksheet
+
+```text
+cargo run --locked --bin check-metrology -- path/to/completed.csv
+```
+
+Use the template's column order and names. Enter the three readings, the
+correction (explicit zero if none), and the reviewed expanded uncertainty
+as plain decimal millimetres with up to six decimal places. The checker
+uses exact arithmetic for the mean and inclusive tolerance. Its output
+column `bound_times_three_nm` is three times the acceptance bound in
+nanometres, allowing an exact representation of the mean. Exit codes are
+0 when all dimensions pass, 1 for any failure, 2 for pending data, and 3
+for invalid input. A numerical pass is conditional on the supplied readings
+and uncertainty. The calibration and uncertainty budget still require review.
+
 Repositioning helps expose setup variation. Readings from one instrument
 and operator can still share calibration, alignment, contact-force, and
 temperature bias. Define the datum, contact location, and measurement
