@@ -35,8 +35,8 @@ to an empty document and recomputing that document. It excludes document
 creation, STEP export and re-import, and the subsequent geometry inspection.
 The Rust timings cover validation and in-memory OBJ serialization, so the
 two timing series support separate workflow baselines. The paired edit in
-both runs is a new build of the altered parameters. A persistent-document
-edit comparison remains open.
+both construction runs is a new build of the altered parameters. The
+retained-document measurements below cover the actual FreeCAD edit.
 
 Representative artifacts: [editable centered model](../examples/freecad-centered.FCStd)
 and [centered STEP export](../examples/freecad-centered.step).
@@ -69,3 +69,21 @@ cargo run --locked --release --bin bench-rust -- target/obj-v1 > target/obj-chec
 $env:APERTURE_OBJ_INPUT = (Resolve-Path target/obj-v1).Path
 & "$fcRoot/bin/python.exe" benchmarks/freecad_obj_check.py
 ```
+
+## Retained FreeCAD document edit
+
+The [edit run](freecad-edit-v1.json) alternated between the centered and
+changed-centered inputs in one FreeCAD document. Each timed step updates
+the aperture tool width and placement, then recomputes the existing cut.
+After each step, including warmups, the measured result passed the shape,
+bounds, aperture, and volume checks outside the timed region.
+
+| Edit target | Samples | Median | IQR |
+| --- | ---: | ---: | ---: |
+| changed-centered | 30 | 18.627 ms | 4.185 ms |
+| centered | 30 | 19.016 ms | 4.946 ms |
+
+IQR uses the median of each half of the sorted 30 samples. The Rust paired
+case regenerates an OBJ from retained input parameters; FreeCAD updates an
+existing feature graph. These measurements describe separate operations.
+Run `benchmarks/freecad_edit.py` with the same FreeCAD environment as above.

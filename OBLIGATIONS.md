@@ -39,8 +39,9 @@ boundary edges. This is a construction argument. A separate check of exported
 triangle intersections and independent review remain open. For O4,
 [FreeCAD independently imported and measured](benchmarks/freecad-obj-v1.json)
 all seven OBJ exports within the protocol tolerances. For O5 the paired
-input passed full regeneration; a persistent-document edit timing remains
-open. Independent review of the results is pending.
+input passed full regeneration. The
+[FreeCAD retained-document edit](benchmarks/freecad-edit-v1.json) also passed
+shape and dimension checks both ways. Independent review of the results is pending.
 
 | Workstream | Owner | Reviewer |
 | --- | --- | --- |
