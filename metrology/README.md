@@ -11,6 +11,10 @@ import unit and no rescaling, or rebuild it from the
 SHA-256 is `391ce8a98091de0923323166d833c13943ac2cf7468525f396f28cff38341efc`.
 Confirm the imported bounds are 60 × 45 × 3 mm before fabrication.
 
+The [inspection drawing](centered-inspection.pdf) labels all five measured
+dimensions. Its [editable SVG](centered-inspection.svg) and the
+[draft quote request](QUOTE_REQUEST.md) are part of the build handoff.
+
 Record specimen ID, build date, source revision and geometry hash,
 material, process, equipment, orientation, settings that affect dimensions,
 and post-processing. Attach a photograph or equivalent evidence that identifies
