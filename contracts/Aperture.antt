@@ -1,0 +1,44 @@
+-- Natural-number model corresponding to validated Rust coordinates.
+-- The machine integer conversion and the Rust validator are separate obligations.
+from std.Nat use
+    ℕ, zero, ◌-◌, ◌*◌, ◌<◌, ◌≤◌,
+    le_trans, le_of_lt, lt_of_le_of_lt, lt_of_lt_of_le,
+    mul-le-mul, mul-le-mul_left, mul-lt-mul_of_pos_right, mul-pos, sub-le, sub-pos_iff_lt
+
+pub aperture-span-bounded : (outer lower upper : ℕ) →
+    upper < outer → upper - lower < outer
+aperture-span-bounded outer lower upper inside =
+    lt_of_le_of_lt (sub-le upper lower) inside
+
+pub aperture-span-positive : (lower upper : ℕ) →
+    lower < upper → zero < upper - lower
+aperture-span-positive lower upper ordered =
+    (sub-pos_iff_lt {n = upper} {m = lower}).1 ordered
+
+pub area-gap-positive : (width height opening-width opening-height : ℕ) →
+    zero < opening-height → opening-width < width → opening-height ≤ height →
+    zero < width * height - opening-width * opening-height
+area-gap-positive width height opening-width opening-height positive opening-x opening-y =
+    (sub-pos_iff_lt {n = width * height} {m = opening-width * opening-height}).1
+      (lt_of_lt_of_le (mul-lt-mul_of_pos_right opening-x positive)
+        (mul-le-mul_left width opening-y))
+
+pub plate-volume-positive : (width height thickness left right bottom top : ℕ) →
+    right < width → top < height → bottom < top → zero < thickness →
+    zero < (width * height - (right - left) * (top - bottom)) * thickness
+plate-volume-positive width height thickness left right bottom top x-contained y-contained y-ordered thickness-positive =
+    mul-pos
+      (area-gap-positive width height (right - left) (top - bottom)
+        (aperture-span-positive bottom top y-ordered)
+        (aperture-span-bounded width left right x-contained)
+        (le_of_lt (aperture-span-bounded height bottom top y-contained)))
+      thickness-positive
+
+pub plate-volume-bounded : (width height thickness left right bottom top cap : ℕ) →
+    width ≤ cap → height ≤ cap → thickness ≤ cap →
+    (width * height - (right - left) * (top - bottom)) * thickness ≤ (cap * cap) * cap
+plate-volume-bounded width height thickness left right bottom top cap x-bound y-bound z-bound =
+    mul-le-mul
+      (le_trans (sub-le (width * height) ((right - left) * (top - bottom)))
+        (mul-le-mul x-bound y-bound))
+      z-bound
