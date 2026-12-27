@@ -1,4 +1,4 @@
-name: Rust and Lean replay
+name: Digital CAD replay
 
 on:
   workflow_dispatch:
@@ -60,3 +60,50 @@ jobs:
             exit 1
           fi
           PATH="$lean_bin:$PATH" LEAN_PATH="$RUNNER_TEMP" "$lean_bin/leanchecker" -v Aperture
+
+  freecad:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: ${{ inputs.candidate }}
+          persist-credentials: false
+      - name: Install the checksum-pinned portable comparator
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'FreeCAD_26.3-Windows-x86_64.7z'
+          curl.exe --fail --location --silent --show-error --retry 2 --output $archive 'https://github.com/FreeCAD/FreeCAD/releases/download/26.3/FreeCAD_26.3-Windows-x86_64.7z'
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $digest = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($digest -ne '097f7bb05e43770583599ed9f079ae3a70649be23a776fa7c426cb33c3413a5a') {
+            throw 'Unexpected FreeCAD archive checksum.'
+          }
+          tar.exe -xf $archive -C $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Verify native solids, interchange, and retained edits
+        shell: pwsh
+        run: |
+          ./benchmarks/replay-rust.ps1 -OutputDirectory target/hosted-rust
+          $fcRoot = Join-Path $env:RUNNER_TEMP 'FreeCAD_26.3-Windows-x86_64'
+          $env:Path = "$fcRoot/bin;$fcRoot/lib;$env:Path"
+          $env:PYTHONPATH = "$fcRoot/lib;$fcRoot/bin"
+          $env:APERTURE_CASES = (Resolve-Path benchmarks/v1.csv).Path
+          $env:APERTURE_BASELINE_OUTPUT = Join-Path $PWD 'target/freecad-results'
+          $env:APERTURE_OBJ_INPUT = (Resolve-Path target/hosted-rust/obj).Path
+          foreach ($name in 'freecad_baseline', 'freecad_obj_check', 'freecad_edit') {
+            & "$fcRoot/bin/python.exe" "benchmarks/$name.py"
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          foreach ($name in 'freecad-v1', 'freecad-obj-v1') {
+            $report = Get-Content "target/freecad-results/$name.json" -Raw | ConvertFrom-Json
+            if (@($report.cases | Where-Object pass).Count -ne 7) { throw "Incomplete $name results." }
+            "$name : FreeCAD $($report.freecad_version -join ' '), OCCT $($report.occt_version)"
+            $report.cases | Select-Object case,pass,status | Format-Table
+          }
+          $edit = Get-Content target/freecad-results/freecad-edit-v1.json -Raw | ConvertFrom-Json
+          if ($edit.target_case_edit_ns.centered.Count -ne 30 -or
+              $edit.target_case_edit_ns.'changed-centered'.Count -ne 30) {
+            throw 'Incomplete retained edit results.'
+          }
+          'Verified 30 retained-document edits in each direction.'
