@@ -1,10 +1,38 @@
-# Release goal for the passive optical CAD benchmark
+# Project goal for the passive optical CAD benchmark
 
-Ship a reviewed, reproducible release of the Rust aperture plate generator,
-Rattle/AnTT arithmetic contracts, and FreeCAD comparison. Use the frozen
+Deliver a research-grade parametric CAD workflow that a second team can
+reproduce and extend. Ship a reviewed release of the Rust aperture plate
+generator, Rattle/AnTT mathematical contracts, and comparison against
+FreeCAD. Use the frozen
 [v1 protocol](PROTOCOL.md) and
 [`v0.1.0-rc.2`](https://github.com/siddharthramputty/passive-optical-cad-benchmark/releases/tag/v0.1.0-rc.2)
 as the review baseline.
+
+## Scope and evidence
+
+1. **Specify.** Keep the parameter schema, units, domain, degenerate cases,
+   and acceptance tolerances traceable to the frozen protocol. Record any
+   amendment and preserve the original comparison.
+2. **Prove and test.** Maintain the mathematical obligation register with
+   assumptions, implementation links, checked contracts, boundary tests,
+   and counterexamples. Document which properties are machine-checked.
+3. **Generate.** Rebuild editable parameter records and deterministic OBJ
+   models. Verify input rejection, geometry, topology, dimensional fidelity,
+   and interchange for the entire frozen case set.
+4. **Compare.** Reproduce the FreeCAD reference models and round trips.
+   Publish per-case errors, validity, runtime, edit timings, and memory with
+   the observation boundary and uncertainty. Limit comparative claims to
+   equivalent operations and supporting evidence.
+5. **Audit.** Link sources, licenses, tool versions, commands, revisions,
+   results, and remaining findings. Replay the Rust tests, Clippy, Rattle
+   checks, and external CAD checks from the candidate tag.
+6. **Measure.** Build the centered coupon and publish calibrated raw
+   observations against the predefined physical acceptance rule.
+7. **Review and release.** Obtain an independent reproduction and disposition
+   for each material claim. Publish the reviewed tag with the source,
+   models, exports, raw data, audit records, and technical report.
+
+## Ownership
 
 | Workstream | GitHub coordinator | Evidence required |
 | --- | --- | --- |
