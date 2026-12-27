@@ -22,3 +22,18 @@ incidence, Euler characteristic and repeated output. The
 
 The [staffing plan](STAFFING.md) defines the recruiting coordinator, expert
 agent work samples, and review responsibilities.
+
+## Timing replay
+
+```powershell
+$env:RUSTFLAGS = '-C target-cpu=native'
+cargo run --locked --release --bin bench-rust > target/rust-v1.csv
+```
+
+The Rust runner reads the frozen case table embedded from
+[`benchmarks/v1.csv`](benchmarks/v1.csv). Each sample measures validation
+and writing OBJ into a reused in-memory buffer. Process creation, compilation,
+filesystem I/O, logging and warmups are outside the measurement. The paired
+edit runs as a full regeneration with the changed input. FreeCAD is an
+independent external comparator; these timings alone cannot establish a
+speed advantage. See the [run record](benchmarks/README.md).
