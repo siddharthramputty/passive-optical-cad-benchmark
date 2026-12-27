@@ -1,12 +1,36 @@
 # Project goal for the passive optical CAD benchmark
 
-Deliver a research-grade parametric CAD workflow that a second team can
-reproduce and extend. Ship a reviewed release of the Rust aperture plate
-generator, Rattle/AnTT mathematical contracts, and comparison against
-FreeCAD. Use the frozen
+Deliver a finished passive optical CAD product that a second team can
+reproduce and extend. The final tagged release includes the Rust aperture
+plate generator, editable parameter files and geometry exports, checked
+Rattle/AnTT contracts, a FreeCAD benchmark, a measured physical coupon,
+and an independent reproduction report. A new user must be able to
+regenerate the design family, verify the artifacts, inspect the physical
+results, and trace material claims to their evidence. Use the frozen
 [v1 protocol](PROTOCOL.md) and
 [`v0.1.0-rc.3`](https://github.com/siddharthramputty/passive-optical-cad-benchmark/releases/tag/v0.1.0-rc.3)
 as the review baseline.
+
+## Bottleneck committee
+
+When a bottleneck threatens the next milestone, Codex records the issue,
+exact candidate revision, observed failure or missing evidence, and the
+next decision it prevents. Ask Antigravity for a bounded second opinion
+through the project-specific collaboration route. Bring in geometry,
+verification, or metrology reviewers when their expertise addresses that
+bottleneck. Codex coordinates the committee, continues available work,
+and verifies findings before accepting them.
+
+Keep the discussion going through successive, evidence-producing
+handoffs while there is useful work. Record who received each task, what
+they returned, and the next checkpoint. Reopen the committee discussion
+when new evidence arrives or another bottleneck appears. Only report a
+round as executed after a response or run is verified.
+
+The current Antigravity request is CAD-RC3-01, bridge message 4178, for
+the physical measurement and independent replay issues. A reply has yet
+to be confirmed. The bridge is a handoff channel; continuous background
+execution has not been established.
 
 ## Scope and evidence
 
