@@ -46,6 +46,21 @@ accept the assignment.
 The [maintainer technical review](MAINTAINER_REVIEW.md) records current
 dispositions and evidence for handoff.
 
+## Keeping the goal current
+
+Treat the tagged release and its issue records as the source of release
+status. At each handoff and before changing the release status, check the
+current candidate tag, the linked issue evidence, and the obligation
+register. Update this document when the candidate, acceptance evidence,
+ownership, or protocol changes. Record the revision and reason when an
+acceptance criterion changes, keeping the original protocol available.
+
+At the latest check, rc.2 remains a prerelease. Issues #2 and #3 are
+assigned to the GitHub coordinator and have no submissions. The
+[Lean 4 cross-check](contracts/Aperture.lean) and the Magnitude advisory
+findings are available on main as supplemental evidence. They do not
+close either issue.
+
 Release only when both issues contain checkable evidence and every material
 claim in the [obligation register](OBLIGATIONS.md) has a recorded disposition.
 Publish the reviewed tag with editable inputs, geometry exports, contracts,
