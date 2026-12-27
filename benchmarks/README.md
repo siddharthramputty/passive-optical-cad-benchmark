@@ -1,5 +1,23 @@
 # Benchmark run record
 
+## Rust clean-checkout replay
+
+From the repository root in PowerShell 7.4 or later, choose a new output
+directory and run:
+
+```powershell
+./benchmarks/replay-rust.ps1 -OutputDirectory target/replay
+```
+
+The wrapper records the Git revision and Rust version, runs the locked
+tests and Clippy, and invokes the existing Rust benchmark and exporter.
+Its `verdicts.csv` checks all eleven frozen cases and matches the seven
+valid OBJ exports against the [maintainer interchange run hashes](obj-v1-sha256.csv).
+Rejected cases must report a violation and produce no OBJ file. The
+wrapper uses PowerShell for orchestration and the operating system's hash
+utility. The geometry and benchmark code remain in Rust. Run the
+[AnTT checks](../contracts/README.md) and external FreeCAD checks separately.
+
 The [v1 inputs](v1.csv) transcribe the frozen protocol at revision
 `a66e5aa`. The [Rust samples](rust-v1.csv) are an initial maintainer run on
 Windows 10.0.26200.0, Intel Core Ultra 9 275HX, Rust 1.99.0
