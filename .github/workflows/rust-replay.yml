@@ -1,0 +1,39 @@
+name: Rust artifact replay
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Release tag or exact source revision
+        type: string
+        required: true
+        default: v0.1.0-rc.3
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.candidate }}
+          persist-credentials: false
+      - name: Test the crate and reproduce the OBJ manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          rustc +stable --version --verbose
+          cargo +stable test --locked --offline
+          cargo +stable clippy --locked --offline --all-targets -- -D warnings
+          cargo +stable run --locked --offline --release --bin bench-rust -- target/obj > target/samples.csv
+          tail -n +2 benchmarks/obj-v1-sha256.csv | tr -d '\r' | while IFS=, read -r name hash; do
+            printf '%s  target/obj/%s.obj\n' "$hash" "$name"
+          done > target/expected-sha256.txt
+          sha256sum -c target/expected-sha256.txt
+          test "$(find target/obj -maxdepth 1 -name '*.obj' -type f | wc -l)" -eq 7
+          awk -F, '$2 == "valid" {valid++; cases[$1]=1} $2 == "reject" {reject++; print $1, $6}
+            END {if (valid != 210 || reject != 4 || length(cases) != 7) exit 1}' target/samples.csv
