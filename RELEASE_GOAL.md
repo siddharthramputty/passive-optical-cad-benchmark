@@ -34,6 +34,9 @@ execution has not been established.
 
 ## Scope and evidence
 
+The [first-principles design review](DESIGN_REVIEW.md) connects the
+coupon geometry, fabrication handoff, and measurement plan.
+
 1. **Specify.** Keep the parameter schema, units, domain, degenerate cases,
    and acceptance tolerances traceable to the frozen protocol. Record any
    amendment and preserve the original comparison.
