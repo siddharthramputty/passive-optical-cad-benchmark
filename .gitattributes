@@ -1,1 +1,2 @@
 *.obj text eol=lf
+*.step -text whitespace=-blank-at-eol
