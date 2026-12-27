@@ -41,6 +41,16 @@ theorem protocol_volume_fits_i64
     widthBound heightBound thicknessBound
   exact Nat.le_trans capBound (by decide)
 
+-- Concrete acceptance witness and off-domain controls in the same model.
+example : volume 60000 45000 3000 20000 40000 15000 30000 = 7200000000000 := by
+  decide
+
+example : volume 3 3 0 1 2 1 2 = 0 := by decide
+example : volume 3 3 1 0 3 0 3 = 0 := by decide
+
+-- Natural subtraction saturates. Positive volume cannot certify O1.
+example : volume 3 3 1 2 1 1 2 = 9 := by decide
+
 #print axioms volume_positive
 #print axioms volume_bounded
 #print axioms protocol_volume_fits_i64

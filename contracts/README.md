@@ -58,6 +58,12 @@ of the mathematical model is the [frozen benchmark protocol](../PROTOCOL.md).
 The [source notes](SOURCE_NOTES.md) identify the cross-section and calculus
 references used to review the volume derivation.
 
+The checked file also includes a concrete centered-plate volume witness,
+zero-volume controls for zero thickness and an aperture that fills the
+plate, and a reversed-bounds counterexample. That last case retains
+positive volume under natural-number subtraction. It illustrates why
+the O2 proof cannot establish O1 parameter acceptance.
+
 ### Leanstral check
 
 A local Leanstral 128×3.9B IQ3_XXS run proposed a positivity theorem for

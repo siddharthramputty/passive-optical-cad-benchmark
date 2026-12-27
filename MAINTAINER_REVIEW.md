@@ -42,3 +42,23 @@ measurements and record centering or flatness observations separately.
 
 The [MiroFish advisory prompt](MIROFISH_REVIEW.md) is ready for an
 authorized isolated project. No MiroFish output was used for this review.
+
+## Focused three-audit pass on O1 and O2
+
+1. **Semantic fidelity.** A swarm reviewer identified a gap between domain
+   acceptance and the positivity theorem. The Lean file now checks four
+   concrete cases, including a reversed opening that has positive
+   natural-number-model volume. Rust rejects such bounds. The checked
+   arithmetic cannot replace the Rust acceptance predicate.
+2. **Kernel replay.** Lean 4.35.0 compiled `Aperture.olean` and
+   `leanchecker -v Aperture` replayed it successfully. The proof axiom
+   reports were unchanged. Rust tests and Clippy passed, and a no-cache
+   AnTT run admitted all seven declarations with zero rejections or holes.
+3. **Source and claim review.** The mathematical rationale is traceable to
+   the frozen protocol and the [source notes](contracts/SOURCE_NOTES.md).
+   The arithmetic is a cross-check of an established volume formula.
+   No novelty, physical conformance, or independent sign-off is claimed.
+
+This pass covers the passive aperture arithmetic only. DeepCode and a
+separate Swarm connector were not available; the second review came from
+a bounded Codex subagent.
