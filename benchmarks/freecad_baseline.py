@@ -111,7 +111,12 @@ def main():
                     App.closeDocument(doc.Name)
     result = {"freecad_version": App.Version(), "occt_version": Part.OCC_VERSION, "cases": records}
     (OUTPUT / "freecad-v1.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    if any(record.get("pass") is False for record in records):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
     main()
+    if ready := os.environ.get("CAD_BENCHMARK_MEMORY_READY"):
+        Path(ready).write_text("ready\n", encoding="utf-8")
+        input()

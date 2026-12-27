@@ -10,7 +10,7 @@ The CSV contains 30 recorded samples for each of seven valid cases, after
 five warmups per case, and a diagnostic row for each of four invalid cases.
 Timing covers Rust validation and in-memory OBJ serialization. The timing
 does not isolate geometry creation from formatting or measure a persistent
-CAD document update. Peak working set remains pending. Single-run timing variation is visible in the raw samples;
+CAD document update. Single-run timing variation is visible in the raw samples;
 between-run and cross-host uncertainty have not been evaluated.
 
 ## FreeCAD comparison
@@ -88,3 +88,33 @@ IQR uses the median of each half of the sorted 30 samples. The Rust paired
 case regenerates an OBJ from retained input parameters; FreeCAD updates an
 existing feature graph. These measurements describe separate operations.
 Run `benchmarks/freecad_edit.py` with the same FreeCAD environment as above.
+
+## Peak working set
+
+The [working-set samples](working-set-v1.csv) come from three fresh starts
+per workload on the same Windows benchmark host. Windows reports the
+child process's resident-memory high-water mark through
+`Process.PeakWorkingSet64`. The observer queries the counter after the
+workload writes a readiness marker and before it exits. The metric includes
+runtime and library loading. It reports the monitored process rather than
+its process tree.
+
+| Workload | Median peak | Observed range |
+| --- | ---: | ---: |
+| Rust | 6.28 MiB | 6,586,368–6,590,464 bytes |
+| FreeCAD | 84.82 MiB | 88,743,936–88,965,120 bytes |
+
+The Rust workload validates cases and serializes OBJ into memory. The
+FreeCAD workload builds editable features, inspects shapes, exports and
+re-imports STEP, and saves models. The measurements characterize their
+respective runs; they cannot establish memory efficiency for equivalent
+operations.
+
+Build the native release Rust runner and invoke the Windows observer with
+an unused output directory:
+
+```powershell
+$env:RUSTFLAGS = '-C target-cpu=native'
+cargo build --locked --release --bin bench-rust
+./benchmarks/measure-working-set.ps1 -FreeCadRoot $fcRoot -OutputDirectory target/working-set-replay
+```

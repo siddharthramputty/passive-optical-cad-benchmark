@@ -81,5 +81,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
     }
+    if let Some(ready) = env::var_os("CAD_BENCHMARK_MEMORY_READY") {
+        fs::write(ready, b"ready\n")?;
+        let _ = io::stdin().read_line(&mut String::new())?;
+    }
     Ok(())
 }

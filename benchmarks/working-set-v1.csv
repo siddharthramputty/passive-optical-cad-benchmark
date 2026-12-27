@@ -1,0 +1,7 @@
+"workload","trial","peak_working_set_bytes"
+"rust","1","6586368"
+"freecad","1","88965120"
+"rust","2","6586368"
+"freecad","2","88936448"
+"rust","3","6590464"
+"freecad","3","88743936"
