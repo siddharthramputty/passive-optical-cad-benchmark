@@ -39,3 +39,13 @@ For each of the five dimensions, accept only when
 `|corrected mean − nominal| + U ≤ 0.25 mm`. Report both passes and failures.
 Leave the result unresolved if observations or an uncertainty component
 needed to apply the decision rule are missing.
+
+Repositioning helps expose setup variation. Readings from one instrument
+and operator can still share calibration, alignment, contact-force, and
+temperature bias. Define the datum, contact location, and measurement
+height before taking readings. Report the range and any observed warpage
+or edge rounding alongside the five v1 dimensions. An independent setup
+or second calibrated instrument can help investigate suspected bias.
+The v1 size measurements alone cannot establish aperture centering,
+straightness, squareness, or flatness. Keep any supplementary observations
+separate from the frozen acceptance decision.

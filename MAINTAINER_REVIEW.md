@@ -17,3 +17,16 @@ The candidate's runtime behavior is unchanged by the supplementary test.
 The reviewed tag still requires the
 [independent reproduction](https://github.com/siddharthramputty/passive-optical-cad-benchmark/issues/3)
 and the [physical measurement record](https://github.com/siddharthramputty/passive-optical-cad-benchmark/issues/2).
+
+## Magnitude advisory review
+
+Magnitude identified five review topics: clean-checkout replay, scope of
+the AnTT contracts, geometric coverage of the FreeCAD comparison,
+correlated readings, and the limits of dimensional acceptance.
+The checked contracts support arithmetic claims. The exported surface
+partition and FreeCAD import checks provide separate geometric evidence.
+The FreeCAD comparison records bounds, midplane aperture slices, and
+volume. No full-surface distance result is claimed for the FreeCAD solids.
+The metrology handoff now explains how to record shared bias and
+supplementary geometric observations. Magnitude provided an advisory
+response. It did not reproduce the candidate or measure a specimen.
