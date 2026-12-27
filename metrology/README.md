@@ -60,6 +60,10 @@ nanometres, allowing an exact representation of the mean. Exit codes are
 for invalid input. A numerical pass is conditional on the supplied readings
 and uncertainty. The calibration and uncertainty budget still require review.
 
+Spreadsheet CSV exports with a UTF-8 BOM and quoted cells are accepted.
+Use a decimal point and comma field separators, with free-text notes kept
+in a separate record.
+
 Repositioning helps expose setup variation. Readings from one instrument
 and operator can still share calibration, alignment, contact-force, and
 temperature bias. Define the datum, contact location, and measurement

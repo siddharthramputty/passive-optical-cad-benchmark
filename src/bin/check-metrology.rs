@@ -68,6 +68,25 @@ fn check_row(fields: &[&str], nominal: i64) -> Result<(&'static str, Option<i64>
     Ok((verdict, Some(bound_times_three)))
 }
 
+/// The worksheet has only fixed identifiers, decimal fields, and a decision.
+/// Spreadsheet exports may quote those fields. Embedded delimiters are invalid.
+fn worksheet_fields(line: &str) -> Result<Vec<&str>, &'static str> {
+    line.trim_start_matches('\u{feff}')
+        .split(',')
+        .map(|token| {
+            let token = token.trim();
+            let field = token
+                .strip_prefix('"')
+                .and_then(|quoted| quoted.strip_suffix('"'))
+                .unwrap_or(token);
+            if field.contains('"') {
+                return Err("unexpected quote in worksheet field");
+            }
+            Ok(field)
+        })
+        .collect()
+}
+
 fn run() -> Result<ExitCode, Box<dyn std::error::Error>> {
     let mut arguments = env::args_os().skip(1);
     let path = arguments
@@ -78,21 +97,14 @@ fn run() -> Result<ExitCode, Box<dyn std::error::Error>> {
     }
     let contents = fs::read_to_string(path)?;
     let mut rows = contents.lines();
-    if rows
-        .next()
-        .map(|header| header.trim_start_matches('\u{feff}'))
-        != HEADER.lines().next()
-    {
+    let header = worksheet_fields(rows.next().ok_or("missing worksheet header")?)?;
+    if header != worksheet_fields(HEADER.lines().next().expect("template has a header"))? {
         return Err("worksheet header differs from centered-template.csv".into());
     }
 
     let mut results = Vec::with_capacity(DIMENSIONS.len());
     for (name, nominal) in DIMENSIONS {
-        let fields: Vec<_> = rows
-            .next()
-            .ok_or("missing worksheet row")?
-            .split(',')
-            .collect();
+        let fields = worksheet_fields(rows.next().ok_or("missing worksheet row")?)?;
         if fields.len() != 13 || fields[0] != name {
             return Err(format!("expected worksheet row for {name}").into());
         }
@@ -130,7 +142,17 @@ fn main() -> ExitCode {
 
 #[cfg(test)]
 mod tests {
-    use super::check_row;
+    use super::{check_row, worksheet_fields};
+
+    #[test]
+    fn quoted_spreadsheet_fields_include_empty_cells_and_bom() {
+        assert_eq!(
+            worksheet_fields("\u{feff}\"overall_width\",\"60\",\"\"").unwrap(),
+            ["overall_width", "60", ""]
+        );
+        assert!(worksheet_fields("\"overall_width,60").is_err());
+        assert!(worksheet_fields("\"60,001\"").is_err());
+    }
 
     #[test]
     fn exact_mean_preserves_a_fraction_of_a_nanometre_at_the_limit() {
