@@ -1,9 +1,11 @@
 # Generative CAD benchmark report
 
-Release candidate v0.1.0-rc.1. The subject is a passive rectangular optical
+Release candidate v0.1.0-rc.2. The subject is a passive rectangular optical
 aperture plate. The [protocol](PROTOCOL.md) was frozen at [a66e5aa](https://github.com/siddharthramputty/passive-optical-cad-benchmark/commit/a66e5aa)
 before execution. This candidate is available for independent reproduction.
 It has no physical specimen measurements or independent release sign-off.
+This candidate enforces LF checkout for AnTT sources after a Windows
+clean-checkout reproduction of rc.1 exposed a CRLF parse failure.
 
 ## Results
 
