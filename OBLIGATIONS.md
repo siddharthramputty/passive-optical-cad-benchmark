@@ -1,0 +1,22 @@
+# Mathematical and verification obligations
+
+Revision v1 of the [protocol](PROTOCOL.md) defines the domain, test inputs and acceptance tolerances. The roles below are review assignments to fill. Evidence is open until there is a reproducible result with the applicable revision and artifacts.
+
+| ID | Claim and assumptions | Derivation or independent check | Implementation target | Status |
+| --- | --- | --- | --- | --- |
+| O1 | Validation accepts precisely the specified dimension, opening and wall domain. | Boundary tests on every inequality, valid and rejected protocol inputs, and checked arithmetic for all parsed integers. | Rust parameter validator, Rattle domain contract | Open |
+| O2 | Valid integer inputs have a positive exact reference volume with no overflow. | Strict containment implies a positive cross-section and thickness is positive. The product is at most 100000³ µm³, which fits signed 64-bit arithmetic. Compare computed and reference values by independent calculation. | Rust reference calculation, Rattle bounds contract | Open |
+| O3 | A valid model has one embedded closed orientable boundary of genus one. | The planar base is a rectangular ring. Its extrusion is a solid torus. Verify edge incidence and orientations, local vertex neighborhoods, connectedness, Euler characteristic and intersections for exported triangulation. | Rust geometry and validator | Open |
+| O4 | Export preserves coordinates, indices, topology and measured dimensions within protocol tolerances. | For integer µm coordinates, three decimal positions in mm suffice to encode vertices exactly as decimal literals. Independently re-import, check units, calculate bounds and signed volume, and inspect aperture and topology. Round-trip checks must cover the exported artifact. | Rust exporter and independent reader | Open |
+| O5 | Changing only the prescribed parameter regenerates the corresponding aperture while preserving other bounds. | Compare paired inputs, validate both exports and measure the aperture edge displacement against the prescribed edit. | Rust CLI benchmark runner | Open |
+| O6 | One physical specimen agrees with the design within the declared dimensional tolerance. | Independent measurements with repeated setup, calibrated instrument and uncertainty budget. | Metrology worksheet and reviewed report | Open |
+
+## Review assignments
+
+| Workstream | Owner | Reviewer |
+| --- | --- | --- |
+| Benchmark protocol and Rust implementation | Codex, initial implementation | Open |
+| Mathematical obligations and Rattle contracts | Open | Open |
+| FreeCAD baseline and interchange validation | Open | Open |
+| Physical specimen and dimensional metrology | Open | Open |
+| Independent replay and release acceptance | Open | Open |
