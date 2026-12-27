@@ -46,3 +46,12 @@ antt check --no-cache src/Aperture.antt
 Adjust the mount to the pinned checkout's actual standard library path.
 The verified WSL checker reported build
 `src-84206f3683e9863fa6b36ad2603925dcde76001f6a97e32112480b8f396e57ec.bid-74e978aad8f90636f1dd0d3b6ead630d97501e06`.
+
+## Lean 4 cross-check
+
+[`Aperture.lean`](Aperture.lean) checks positive volume, the symbolic cap,
+and the final i64 bound using only Lean's bundled library. Run
+`lean Aperture.lean` from this directory to use the pinned Lean 4.35.0.
+Lean reports `propext` and `Quot.sound` for the positivity theorem.
+The symbolic and concrete bound theorems report no axioms. The source
+of the mathematical model is the [frozen benchmark protocol](../PROTOCOL.md).
