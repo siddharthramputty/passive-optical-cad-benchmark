@@ -1,5 +1,25 @@
 # Benchmark run record
 
+## Full digital replay
+
+On Windows with PowerShell 7.4+, the pinned Lean toolchain, the
+[pinned Rattle checkout and AnTT checker](../contracts/README.md) in WSL,
+and the extracted FreeCAD portable build, run from a clean checkout:
+
+```powershell
+./benchmarks/replay-digital.ps1 -OutputDirectory target/digital-replay -FreeCadRoot $fcRoot
+```
+
+Use a fresh output directory. The wrapper runs the Rust replay below,
+the seven AnTT and three Lean arithmetic declarations, the FreeCAD
+native and STEP baseline, the OBJ import, and both directions of the
+retained-document edit. Logs, case verdicts, hashes, and FreeCAD results
+are kept under the output directory. Pass `-WslDistribution` and
+`-RattleRoot` if the pinned checkout is mounted differently.
+
+Peak working-set sampling and physical measurement use the separate
+procedures documented below and in the [measurement handoff](../metrology/README.md).
+
 ## Rust clean-checkout replay
 
 From the repository root in PowerShell 7.4 or later, choose a new output
