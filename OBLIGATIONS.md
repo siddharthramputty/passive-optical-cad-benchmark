@@ -19,6 +19,14 @@ The initial Rust domain and analytic volume checks are implemented in
 `cargo clippy --locked --all-targets -- -D warnings` passes. O1 and O2 remain
 open for Rattle coverage and independent review.
 
+The indexed OBJ generator is in `src/mesh.rs`; the CLI is in `src/main.rs`.
+The tests independently parse the exported decimal vertices and face indices
+for each valid input. They verify dimensions, exact signed volume, positive
+triangle area, paired edge orientation, Euler characteristic and repeatability.
+O3 remains open for explicit connectedness, vertex neighborhoods and
+intersection verification. O4 remains open for third-party import, and O5
+remains open for a paired edit run through the timing and replay workflow.
+
 | Workstream | Owner | Reviewer |
 | --- | --- | --- |
 | Benchmark protocol and Rust implementation | Codex, initial implementation | Open |

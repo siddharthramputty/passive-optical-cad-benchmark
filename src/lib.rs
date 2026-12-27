@@ -1,5 +1,8 @@
 #![forbid(unsafe_code)]
 
+mod mesh;
+pub use mesh::Mesh;
+
 const MAX_DIMENSION: i64 = 100_000;
 const MIN_OPENING: i128 = 1_000;
 const MIN_WALL: i128 = 1_000;
