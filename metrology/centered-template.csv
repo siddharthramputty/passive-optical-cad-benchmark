@@ -1,0 +1,6 @@
+dimension,nominal_mm,reading_1_mm,reading_2_mm,reading_3_mm,correction_mm,corrected_mean_mm,repeatability_standard_mm,combined_standard_mm,coverage_factor,expanded_uncertainty_mm,signed_error_mm,decision
+overall_width,60,,,,,,,,,,,
+overall_height,45,,,,,,,,,,,
+thickness,3,,,,,,,,,,,
+aperture_width,20,,,,,,,,,,,
+aperture_height,15,,,,,,,,,,,

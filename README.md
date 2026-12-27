@@ -23,6 +23,9 @@ incidence, Euler characteristic and repeated output. The
 The [staffing plan](STAFFING.md) defines the recruiting coordinator, expert
 agent work samples, and review responsibilities.
 
+The [physical measurement handoff](metrology/README.md) specifies what to
+record for the centered prototype. No physical readings have been reported.
+
 ## Timing replay
 
 ```powershell
