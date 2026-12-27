@@ -25,6 +25,8 @@ agent work samples, and review responsibilities.
 
 The [physical measurement handoff](metrology/README.md) specifies what to
 record for the centered prototype. No physical readings have been reported.
+The [release candidate report](REPORT.md) records the benchmark results and
+the remaining independent acceptance checks.
 
 ## Timing replay
 
