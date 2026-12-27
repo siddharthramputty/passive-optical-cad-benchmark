@@ -138,12 +138,98 @@ fn verify_obj(plate: Plate, expected_volume: i64) {
     assert_eq!(vertices.len() + triangles.len(), edges.len());
     assert_eq!(six_times_volume, i128::from(expected_volume) * 6);
     assert!(has_manifold_vertex_links(vertices.len(), &triangles));
+    assert!(tiles_plate_boundary(p, &vertices, &triangles));
     let mut adjacency = vec![Vec::new(); vertices.len()];
     for (a, b) in edges.keys().copied() {
         adjacency[a].push(b);
         adjacency[b].push(a);
     }
     assert_eq!(reachable(0, |id| &adjacency[id]).len(), vertices.len());
+}
+
+type Point = [i128; 3];
+
+fn tiles_plate_boundary(p: Parameters, vertices: &[Point], triangles: &[[usize; 3]]) -> bool {
+    let point = |x: i64, y: i64, z: i64| [x.into(), y.into(), z.into()];
+    let sections = |z| {
+        [
+            [
+                point(0, 0, z),
+                point(p.width, 0, z),
+                point(p.width, p.height, z),
+                point(0, p.height, z),
+            ],
+            [
+                point(p.left, p.bottom, z),
+                point(p.right, p.bottom, z),
+                point(p.right, p.top, z),
+                point(p.left, p.top, z),
+            ],
+        ]
+    };
+    let [outer_base, inner_base] = sections(0);
+    let [outer_top, inner_top] = sections(p.thickness);
+    let boundaries = [
+        (outer_base, inner_base),
+        (outer_top, inner_top),
+        (outer_base, outer_top),
+        (inner_base, inner_top),
+    ];
+    let mut unmatched: BTreeSet<_> = triangles
+        .iter()
+        .map(|&[a, b, c]| sorted_triangle(vertices[a], vertices[b], vertices[c]))
+        .collect();
+    if unmatched.len() != triangles.len() {
+        return false;
+    }
+
+    for (first, second) in boundaries {
+        for side in 0..4 {
+            let next = (side + 1) % 4;
+            let [a, b, c, d] = [first[side], first[next], second[next], second[side]];
+            let partitions = [
+                [sorted_triangle(a, b, c), sorted_triangle(a, c, d)],
+                [sorted_triangle(a, b, d), sorted_triangle(b, c, d)],
+            ];
+            let Some(pair) = partitions
+                .iter()
+                .find(|pair| pair.iter().all(|face| unmatched.contains(face)))
+            else {
+                return false;
+            };
+            for face in pair {
+                unmatched.remove(face);
+            }
+        }
+    }
+    unmatched.is_empty()
+}
+
+fn sorted_triangle(a: Point, b: Point, c: Point) -> [Point; 3] {
+    let mut face = [a, b, c];
+    face.sort_unstable();
+    face
+}
+
+#[test]
+fn surface_partition_rejects_a_triangle_across_the_aperture() {
+    let plate =
+        Plate::try_from(parameters([60000, 45000, 3000, 20000, 40000, 15000, 30000])).unwrap();
+    let mesh = plate.mesh();
+    let vertices = mesh.vertices.map(|point| point.map(i128::from));
+    assert!(tiles_plate_boundary(
+        plate.parameters(),
+        &vertices,
+        &mesh.triangles
+    ));
+
+    let mut triangles = mesh.triangles;
+    triangles[0] = [4, 5, 6];
+    assert!(!tiles_plate_boundary(
+        plate.parameters(),
+        &vertices,
+        &triangles
+    ));
 }
 
 fn reachable<'a>(start: usize, neighbors: impl Fn(usize) -> &'a [usize]) -> BTreeSet<usize> {

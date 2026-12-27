@@ -59,8 +59,9 @@ Rust exports. FreeCAD 26.3 imported each OBJ as a closed 32-facet manifold.
 A solid reconstructed from that mesh passed the same shape validity,
 single solid and shell, bounds, interior slice and volume tolerances as the
 FreeCAD STEP baseline. The mesh-to-shape sewing tolerance was 0.00001 mm.
-FreeCAD's mesh manifold check concerns topology. An additional check for
-geometrically intersecting exported triangles remains open.
+FreeCAD's mesh manifold check concerns topology. The separate Rust export
+test checks that the triangles tile the expected disjoint surface patches
+for this family. See [O3 in the obligation register](../OBLIGATIONS.md).
 
 After setting up the FreeCAD environment as above:
 

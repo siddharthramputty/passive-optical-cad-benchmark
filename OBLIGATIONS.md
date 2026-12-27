@@ -35,8 +35,11 @@ joining segment lies in a separate corner rectangle because the aperture is
 strictly interior. The patch interiors are disjoint, and a diagonal splits
 each convex trapezoid into two triangles. The inner and outer vertical walls
 lie above distinct planar perimeter edges and meet the rings only at their
-boundary edges. This is a construction argument. A separate check of exported
-triangle intersections and independent review remain open. For O4,
+boundary edges. The exported coordinates and faces are now matched to that
+partition, accepting either diagonal per patch and requiring each triangle
+exactly once. A regression fixture with a face bridging the aperture is
+rejected. This is a geometry-specific check of the exported aperture family.
+O3 remains open for independent review. For O4,
 [FreeCAD independently imported and measured](benchmarks/freecad-obj-v1.json)
 all seven OBJ exports within the protocol tolerances. For O5 the paired
 input passed full regeneration. The
