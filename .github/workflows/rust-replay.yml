@@ -1,4 +1,4 @@
-name: Rust artifact replay
+name: Rust and Lean replay
 
 on:
   workflow_dispatch:
@@ -37,3 +37,23 @@ jobs:
           test "$(find target/obj -maxdepth 1 -name '*.obj' -type f | wc -l)" -eq 7
           awk -F, '$2 == "valid" {valid++; cases[$1]=1} $2 == "reject" {reject++; print $1, $6}
             END {if (valid != 210 || reject != 4 || length(cases) != 7) exit 1}' target/samples.csv
+      - name: Replay the Lean 4 kernel checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat contracts/lean-toolchain)" = leanprover/lean4:v4.35.0
+          archive="$RUNNER_TEMP/lean-4.35.0-linux.tar.zst"
+          curl --fail --location --silent --show-error --retry 2 \
+            https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst \
+            --output "$archive"
+          printf '%s  %s\n' 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d "$archive" | sha256sum -c -
+          tar -xf "$archive" -C "$RUNNER_TEMP"
+          lean_bin="$RUNNER_TEMP/lean-4.35.0-linux/bin"
+          "$lean_bin/lean" --version
+          (
+            cd contracts
+            "$lean_bin/lean" -o "$RUNNER_TEMP/Aperture.olean" Aperture.lean | tee "$RUNNER_TEMP/lean.txt"
+          )
+          test "$(grep -c '^.Aperture\.' "$RUNNER_TEMP/lean.txt")" -eq 3
+          ! grep -E 'sorryAx|declaration uses .sorry.' "$RUNNER_TEMP/lean.txt"
+          LEAN_PATH="$RUNNER_TEMP" "$lean_bin/leanchecker" -v Aperture
