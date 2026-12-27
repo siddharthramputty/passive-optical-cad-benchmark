@@ -17,6 +17,29 @@ fn parameters([width, height, thickness, left, right, bottom, top]: [i64; 7]) ->
 }
 
 #[test]
+fn validator_checks_each_wall_and_opening_at_the_one_micrometre_boundary() {
+    // All walls and both opening spans are exactly at the protocol minimum.
+    let minimum = [3000, 3000, 1, 1000, 2000, 1000, 2000];
+    assert!(Plate::try_from(parameters(minimum)).is_ok());
+    for (field, value, expected) in [
+        (0, 2999, Violation::Wall("right")),
+        (1, 2999, Violation::Wall("top")),
+        (2, 0, Violation::Dimension("thickness")),
+        (3, 999, Violation::Wall("left")),
+        (4, 1999, Violation::Opening("x")),
+        (5, 999, Violation::Wall("bottom")),
+        (6, 1999, Violation::Opening("y")),
+        (0, 100001, Violation::Dimension("width")),
+        (1, 100001, Violation::Dimension("height")),
+        (2, 100001, Violation::Dimension("thickness")),
+    ] {
+        let mut input = minimum;
+        input[field] = value;
+        assert_eq!(Plate::try_from(parameters(input)), Err(vec![expected]));
+    }
+}
+
+#[test]
 fn valid_protocol_cases_match_exact_reference_volumes() {
     for (name, input, volume) in [
         (

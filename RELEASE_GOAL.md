@@ -43,6 +43,9 @@ The coordinator may designate different people to execute each workstream.
 Record the confirmed operator and reviewer in the relevant issue when they
 accept the assignment.
 
+The [maintainer technical review](MAINTAINER_REVIEW.md) records current
+dispositions and evidence for handoff.
+
 Release only when both issues contain checkable evidence and every material
 claim in the [obligation register](OBLIGATIONS.md) has a recorded disposition.
 Publish the reviewed tag with editable inputs, geometry exports, contracts,

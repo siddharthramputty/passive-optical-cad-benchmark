@@ -1,0 +1,19 @@
+# Maintainer technical review of v0.1.0-rc.2
+
+Codex reviewed the release candidate as a contributor to the implementation.
+This review and its checks are available to the independent reviewer.
+
+| Obligation | Maintainer disposition | Evidence and scope |
+| --- | --- | --- |
+| O1 Domain | Accept for the implemented v1 validator | The CLI, rejection fixtures, and extreme signed inputs were checked. A supplementary test checks the two minimum opening spans, four minimum walls, lower thickness and all three upper size boundaries at one-micrometre increments. |
+| O2 Arithmetic | Accept for validated plate inputs | Seven AnTT declarations passed again without cache, holes, or rejections. The Rust correspondence argument bounds individual area products by 10¹⁰ and the volume by 10¹⁵ in µm units. The checker is evidence for the mathematical model; the code correspondence is based on inspection and tests. |
+| O3 Geometry | Accept for the rectangular aperture family | The export tests check oriented edge incidence, connectivity, cyclic vertex links, Euler characteristic, and matching triangles to each disjoint region of the expected surface. The negative fixtures check a pinched vertex and a face bridging the aperture. |
+| O4 Interchange | Accept for the tested OBJ and STEP workflows | FreeCAD reports seven passing OBJ reconstructions and seven passing baseline STEP round trips. Bounds, aperture slices, and volume were checked under the frozen tolerances. |
+| O5 Parameter update | Accept for the frozen paired case | Full regeneration passes for both inputs. The retained FreeCAD document passed both edit directions. Timing scopes differ, so this evidence supports no cross-tool speed claim. |
+| O6 Physical validation | Evidence pending | The centered OBJ hash matches the handoff. No fabricated specimen, calibrated instrument reading, or uncertainty record was accessible in this review. |
+
+The current source passed seven Rust tests and Clippy with warnings denied.
+The candidate's runtime behavior is unchanged by the supplementary test.
+The reviewed tag still requires the
+[independent reproduction](https://github.com/siddharthramputty/passive-optical-cad-benchmark/issues/3)
+and the [physical measurement record](https://github.com/siddharthramputty/passive-optical-cad-benchmark/issues/2).
