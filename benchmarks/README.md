@@ -60,6 +60,24 @@ test "$(find target/obj -maxdepth 1 -name '*.obj' -type f | wc -l)" -eq 7
 test "$(awk -F, '$2 == "reject" {count++} END {print count}' target/samples.csv)" -eq 4
 ```
 
+## Per-case geometry errors
+
+The [error table](geometry-error-v1.csv) derives 21 comparisons from the
+archived FreeCAD observations, covering seven cases across native FreeCAD,
+STEP re-import and Rust OBJ reconstruction. For each coordinate group it
+takes the largest absolute observed-minus-nominal value. The bounds
+reference is `[0, 0, 0, width, height, thickness]`. The two midplane
+section references are `[0, 0, width, height]` and
+`[left, bottom, right, top]`. Nominal coordinates are converted from µm
+to mm and volumes from µm³ to mm³ before comparison.
+
+All 21 rows meet the frozen dimension and volume tolerances. The largest
+aperture-coordinate difference was about 0.000000763 mm for the offset OBJ
+case. The largest volume difference was about 0.000108 mm³ for the
+fractional-mm OBJ case. These are differences from analytic nominal
+geometry after import, with no claim about physical accuracy or a
+full-surface distance.
+
 The [v1 inputs](v1.csv) transcribe the frozen protocol at revision
 `a66e5aa`. The [Rust samples](rust-v1.csv) are an initial maintainer run on
 Windows 10.0.26200.0, Intel Core Ultra 9 275HX, Rust 1.99.0
