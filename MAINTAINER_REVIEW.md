@@ -30,3 +30,15 @@ volume. No full-surface distance result is claimed for the FreeCAD solids.
 The metrology handoff now explains how to record shared bias and
 supplementary geometric observations. Magnitude provided an advisory
 response. It did not reproduce the candidate or measure a specimen.
+
+## Cross-review of the physical handoff
+
+The source and metrology reviewers exchanged findings directly. They
+agreed that the cross-section derivation establishes exact nominal volume.
+For the physical aperture-width check, mark a common height on the
+opposing walls and retain all three separately repositioned readings,
+the calibration reference, and expanded uncertainty. Keep the other four
+measurements and record centering or flatness observations separately.
+
+The [MiroFish advisory prompt](MIROFISH_REVIEW.md) is ready for an
+authorized isolated project. No MiroFish output was used for this review.
