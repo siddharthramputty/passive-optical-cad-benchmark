@@ -42,6 +42,24 @@ The operating approach borrows from Tesla's public discussion of designing
 the product and manufacturing process together and reducing unnecessary
 operations. [Tesla Investor Day, vehicle design and manufacturing](https://www.youtube.com/watch?v=Hl1zEzVUV7w)
 
+## SpaceX-inspired test and revision cycle
+
+SpaceX publicly describes setting test objectives, gathering data from real
+hardware, and using findings to choose corrective actions. The practice
+applies here to the passive coupon's first-article test.
+[SpaceX test and corrective-action update](https://www.spacex.com/launches/starship-flight-7/)
+
+| Checkpoint | Evidence and decision |
+| --- | --- |
+| Before fabrication | Pin the CAD file and checksum. Agree on units, measurement locations, uncertainty inputs, and the report the operator will return. |
+| First specimen | Inspect the five dimensions using the frozen rule. Record every reading, the calibration reference, and any visible defect. |
+| Disposition | If all five pass with sufficient evidence, retain the specimen and its record. If a result fails, identify which part of the build or measurement chain explains it. If the evidence is incomplete, request the missing measurement or uncertainty information. |
+| Next iteration | Change one identified cause where practical. Record the change and expected effect before retesting. Repeat the original checks and preserve the first run alongside the new result. |
+
+Run the independent digital replay in parallel with fabrication. It can
+resolve a reproducibility finding before the specimen arrives, while
+physical acceptance still depends on the measured coupon.
+
 ## Next decision
 
 Select a build and inspection provider or a local operator who can return
