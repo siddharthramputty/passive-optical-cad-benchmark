@@ -55,3 +55,13 @@ and the final i64 bound using only Lean's bundled library. Run
 Lean reports `propext` and `Quot.sound` for the positivity theorem.
 The symbolic and concrete bound theorems report no axioms. The source
 of the mathematical model is the [frozen benchmark protocol](../PROTOCOL.md).
+
+### Leanstral check
+
+A local Leanstral 128×3.9B IQ3_XXS run proposed a positivity theorem for
+the same passive plate arithmetic. With a 384-token output cap, its draft
+used a left-multiplication lemma where the goal required right
+multiplication and left the area and final product goals unsolved.
+Lean 4.35.0 rejected it. The checked source above was written separately.
+The model run is recorded as a failed candidate, with no accepted proof
+attributed to Leanstral.
