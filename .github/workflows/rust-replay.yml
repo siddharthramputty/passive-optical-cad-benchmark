@@ -55,5 +55,8 @@ jobs:
             "$lean_bin/lean" -o "$RUNNER_TEMP/Aperture.olean" Aperture.lean | tee "$RUNNER_TEMP/lean.txt"
           )
           test "$(grep -c '^.Aperture\.' "$RUNNER_TEMP/lean.txt")" -eq 3
-          ! grep -E 'sorryAx|declaration uses .sorry.' "$RUNNER_TEMP/lean.txt"
-          LEAN_PATH="$RUNNER_TEMP" "$lean_bin/leanchecker" -v Aperture
+          if grep -Eq 'sorryAx|declaration uses .sorry.' "$RUNNER_TEMP/lean.txt"; then
+            echo 'Lean replay reported an admitted proof.'
+            exit 1
+          fi
+          PATH="$lean_bin:$PATH" LEAN_PATH="$RUNNER_TEMP" "$lean_bin/leanchecker" -v Aperture
