@@ -19,3 +19,6 @@ The current tests cover all eleven protocol cases and re-read every valid OBJ
 to check decimal coordinates, outward signed volume, face area, oriented edge
 incidence, Euler characteristic and repeated output. The
 [obligation register](OBLIGATIONS.md) tracks additional evidence required.
+
+The [staffing plan](STAFFING.md) defines the recruiting coordinator, expert
+agent work samples, and review responsibilities.
