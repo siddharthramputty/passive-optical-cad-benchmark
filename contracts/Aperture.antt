@@ -42,3 +42,25 @@ plate-volume-bounded width height thickness left right bottom top cap x-bound y-
       (le_trans (sub-le (width * height) ((right - left) * (top - bottom)))
         (mul-le-mul x-bound y-bound))
       z-bound
+
+pub positive-difference-orders : (high low minimum : ℕ) →
+    zero < minimum → minimum ≤ high - low → low < high
+positive-difference-orders high low minimum minimum-positive enough =
+    (sub-pos_iff_lt {n = high} {m = low}).0
+      (lt_of_lt_of_le minimum-positive enough)
+
+-- The Rust validator uses a positive minimum wall distance and opening size.
+-- These natural-number premises follow from the accepted widened differences
+-- once the nonnegative validated coordinates are mapped into this model.
+pub volume-positive-from-validator-bounds :
+    (width height thickness left right bottom top wall-min opening-min : ℕ) →
+    zero < wall-min → zero < opening-min →
+    wall-min ≤ width - right → wall-min ≤ height - top →
+    opening-min ≤ top - bottom → zero < thickness →
+    zero < (width * height - (right - left) * (top - bottom)) * thickness
+volume-positive-from-validator-bounds width height thickness left right bottom top wall-min opening-min wall-positive opening-positive right-wall top-wall opening-y thickness-positive =
+    plate-volume-positive width height thickness left right bottom top
+      (positive-difference-orders width right wall-min wall-positive right-wall)
+      (positive-difference-orders height top wall-min wall-positive top-wall)
+      (positive-difference-orders top bottom opening-min opening-positive opening-y)
+      thickness-positive

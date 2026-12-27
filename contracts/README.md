@@ -1,15 +1,31 @@
 # Aperture arithmetic contracts
 
-The AnTT checker admitted all five declarations in
+The AnTT checker admitted all seven declarations in
 [`Aperture.antt`](Aperture.antt) with zero rejections and zero holes. The
 natural-number model proves bounds on aperture spans, positivity of the
 volume under the stated containment assumptions, and an upper bound of the
-cube of the dimension cap. It uses the standard natural-number library.
+cube of the dimension cap. The two additional validator-facing declarations
+derive strict ordering from positive minimum differences and apply that
+derivation to plate volume. The proof uses the standard natural-number library.
 This check does not enable native extensions or trusted interface mode.
 
-The Rust validator's correspondence to the hypotheses is reviewed separately.
-The checker result does not prove implementation equivalence, mesh topology,
-or fixed-width conversion correctness.
+## Rust correspondence argument
+
+An accepted `Plate` has positive width, height, thickness, left wall and
+bottom wall by the explicit tests in `TryFrom<Parameters>`. The opening
+tests imply that `right` exceeds `left` and `top` exceeds `bottom`, so
+all seven accepted fields are nonnegative and can be interpreted as naturals.
+The validator widens to i128 before evaluating the signed distances.
+An accepted right wall, top wall and vertical opening are each at least
+1000 µm, satisfying the corresponding three premises of
+`volume-positive-from-validator-bounds`.
+
+For accepted inputs both opening spans are bounded by the outer dimensions.
+Each area product fits below or at (10^{10}) µm². Positivity of the gap
+prevents subtraction underflow, and `plate-volume-bounded` bounds the final
+product by (10^{15}) µm³. These bounds fit i64. This is a maintainer
+correspondence argument supported by Rust boundary tests. The checker
+does not execute the Rust code or prove implementation equivalence.
 
 ## Reproduction
 

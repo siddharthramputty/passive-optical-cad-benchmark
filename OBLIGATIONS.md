@@ -18,9 +18,10 @@ The initial Rust domain and analytic volume checks are implemented in
 `cargo test --locked`, including a separate extreme-coordinate check.
 `cargo clippy --locked --all-targets -- -D warnings` passes. The
 [AnTT contracts](contracts/README.md) establish span and volume properties in
-the natural-number model. O1 and O2 remain open for the correspondence between
-the Rust validator, the fixed-width operations, and the theorem hypotheses, and
-for independent review.
+the natural-number model, including the implication from positive validator
+distances to strict containment. The accompanying maintainer correspondence
+argument links accepted Rust values and intermediate i64 bounds to those
+hypotheses. O1 and O2 remain open for independent review.
 
 The indexed OBJ generator is in `src/mesh.rs`; the CLI is in `src/main.rs`.
 The tests independently parse the exported decimal vertices and face indices
