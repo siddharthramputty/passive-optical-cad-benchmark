@@ -46,6 +46,25 @@ accept the assignment.
 The [maintainer technical review](MAINTAINER_REVIEW.md) records current
 dispositions and evidence for handoff.
 
+## Work that can continue before final acceptance
+
+Advance the computational and review work independently of specimen
+availability. Prioritize changes that help a second team reproduce results
+or resolve a specific open obligation. Keep each change traceable to the
+candidate revision and the frozen protocol.
+
+| Next improvement | Evidence of progress |
+| --- | --- |
+| Make the replay easier to verify | A clean checkout produces a case-by-case verdict and artifact checksums, with commands and tool versions recorded. |
+| Tighten the mathematical audit | Each material claim points to its assumptions, a checked statement or test, and the exact implementation it covers. |
+| Prepare the physical handoff | The inspection drawing, editable model, blank measurement sheet, and quote requirements are linked from one place. |
+| Review candidate findings as they arrive | Record the reviewer, checked revision, evidence, and disposition. Use advisory reviews to improve checks and retain outside reproduction as a release requirement. |
+
+Record software and documentation improvements on main. Publish a new
+candidate when a material replay or evidence defect warrants one. The
+reviewed release still requires the physical and independent evidence
+listed above.
+
 ## Keeping the goal current
 
 Treat the tagged release and its issue records as the source of release
