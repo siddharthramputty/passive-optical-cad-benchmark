@@ -60,6 +60,12 @@ test "$(find target/obj -maxdepth 1 -name '*.obj' -type f | wc -l)" -eq 7
 test "$(awk -F, '$2 == "reject" {count++} END {print count}' target/samples.csv)" -eq 4
 ```
 
+The [hosted Linux replay](https://github.com/siddharthramputty/passive-optical-cad-benchmark/actions/runs/52080177805)
+also reproduced all seven hashes for rc.3 on a separate GitHub-hosted
+runner using Rust 1.100.1. The workflow is manually dispatched with an
+explicit candidate tag or commit. This evidence covers the Rust portion;
+the proof, FreeCAD and physical evidence remain separately scoped.
+
 ## Per-case geometry errors
 
 The [error table](geometry-error-v1.csv) derives 21 comparisons from the
