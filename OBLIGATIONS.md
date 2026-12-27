@@ -25,9 +25,18 @@ for independent review.
 The indexed OBJ generator is in `src/mesh.rs`; the CLI is in `src/main.rs`.
 The tests independently parse the exported decimal vertices and face indices
 for each valid input. They verify dimensions, exact signed volume, positive
-triangle area, paired edge orientation, Euler characteristic and repeatability.
-O3 remains open for explicit connectedness, vertex neighborhoods and
-intersection verification. O4 remains open for third-party import, and O5
+triangle area, paired edge orientation, connectedness, cyclic vertex links,
+Euler characteristic and repeatability. A negative fixture joins two closed
+tetrahedral shells at one shared vertex and is rejected by the link test.
+
+For O3, the analytic construction partitions each horizontal ring into four
+convex trapezoids by joining corresponding outer and inner corners. Each
+joining segment lies in a separate corner rectangle because the aperture is
+strictly interior. The patch interiors are disjoint, and a diagonal splits
+each convex trapezoid into two triangles. The inner and outer vertical walls
+lie above distinct planar perimeter edges and meet the rings only at their
+boundary edges. This is a construction argument. A separate check of exported
+triangle intersections and independent review remain open. O4 remains open for third-party import, and O5
 remains open for a paired edit run through the timing and replay workflow.
 
 | Workstream | Owner | Reviewer |

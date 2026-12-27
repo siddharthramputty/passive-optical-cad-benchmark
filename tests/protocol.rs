@@ -1,5 +1,8 @@
 use passive_optical_cad::{Parameters, Plate, Violation};
-use std::{collections::BTreeMap, process::Command};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    process::Command,
+};
 
 fn parameters([width, height, thickness, left, right, bottom, top]: [i64; 7]) -> Parameters {
     Parameters {
@@ -134,6 +137,51 @@ fn verify_obj(plate: Plate, expected_volume: i64) {
     assert!(edges.values().all(|uses| *uses == [1, 1]));
     assert_eq!(vertices.len() + triangles.len(), edges.len());
     assert_eq!(six_times_volume, i128::from(expected_volume) * 6);
+    assert!(has_manifold_vertex_links(vertices.len(), &triangles));
+    let mut adjacency = vec![Vec::new(); vertices.len()];
+    for (a, b) in edges.keys().copied() {
+        adjacency[a].push(b);
+        adjacency[b].push(a);
+    }
+    assert_eq!(reachable(0, |id| &adjacency[id]).len(), vertices.len());
+}
+
+fn reachable<'a>(start: usize, neighbors: impl Fn(usize) -> &'a [usize]) -> BTreeSet<usize> {
+    let mut visited = BTreeSet::new();
+    let mut pending = vec![start];
+    while let Some(vertex) = pending.pop() {
+        if visited.insert(vertex) {
+            pending.extend_from_slice(neighbors(vertex));
+        }
+    }
+    visited
+}
+
+fn has_manifold_vertex_links(vertex_count: usize, triangles: &[[usize; 3]]) -> bool {
+    let mut links = vec![BTreeMap::<usize, Vec<usize>>::new(); vertex_count];
+    for &[a, b, c] in triangles {
+        for (vertex, first, second) in [(a, b, c), (b, c, a), (c, a, b)] {
+            links[vertex].entry(first).or_default().push(second);
+            links[vertex].entry(second).or_default().push(first);
+        }
+    }
+
+    links.iter().all(|link| {
+        link.len() >= 3
+            && link
+                .values()
+                .all(|neighbors| neighbors.len() == 2 && neighbors[0] != neighbors[1])
+            && reachable(*link.first_key_value().unwrap().0, |id| &link[&id]).len() == link.len()
+    })
+}
+
+#[test]
+fn vertex_link_check_rejects_closed_shells_pinched_at_one_shared_vertex() {
+    let first = [[0, 1, 2], [0, 3, 1], [0, 2, 3], [1, 3, 2]];
+    let second = [[0, 4, 5], [0, 6, 4], [0, 5, 6], [4, 6, 5]];
+    assert!(has_manifold_vertex_links(4, &first));
+    let joined: Vec<_> = first.into_iter().chain(second).collect();
+    assert!(!has_manifold_vertex_links(7, &joined));
 }
 
 #[test]
